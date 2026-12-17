@@ -23,7 +23,7 @@ public sealed class PlayerController : MonoBehaviour
 
     private void Update()
     {
-        if (GameState.IsFinished || !health.IsAlive) return;
+        if (!GameState.IsPlaying || GameState.IsFinished || !health.IsAlive) return;
         Keyboard keyboard = Keyboard.current;
         if (keyboard == null) return;
 

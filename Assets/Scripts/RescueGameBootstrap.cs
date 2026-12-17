@@ -41,6 +41,8 @@ public sealed class RescueGameBootstrap : MonoBehaviour
         }
 
         if (randomSeed != 0) Random.InitState(randomSeed);
+        Time.timeScale = 0f;
+        GameState.Reset();
         EnsureGround();
         ConfigureCamera();
         EnsureLighting();
@@ -50,8 +52,17 @@ public sealed class RescueGameBootstrap : MonoBehaviour
         EnsureDeliveryZone();
         EnsureEnemies();
         EnsureHostages();
-        GameHud hud = GameHud.InitializeInScene(gameHud);
-        hud.InitializeCurrentState(playerTransform.GetComponent<PlayerHealth>());
+        if (gameHud == null)
+        {
+            Debug.LogError("RescueGameBootstrap needs the scene GameHud reference assigned.", this);
+            enabled = false;
+            return;
+        }
+
+        if (!gameHud.InitializeCurrentState(playerTransform.GetComponent<PlayerHealth>()))
+        {
+            enabled = false;
+        }
     }
 
     private void EnsureGround()

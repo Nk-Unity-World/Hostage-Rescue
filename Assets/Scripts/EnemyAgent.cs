@@ -31,7 +31,7 @@ public sealed class EnemyAgent : MonoBehaviour
     }
     private void Update()
     {
-        if (GameState.IsFinished || player == null) return;
+        if (!GameState.IsPlaying || GameState.IsFinished || player == null) return;
         Vector3 flatTarget = new Vector3(target.x, transform.position.y, target.z);
         transform.position = Vector3.MoveTowards(transform.position, flatTarget, 2f * Time.deltaTime);
         if (Vector3.Distance(transform.position, flatTarget) < 0.15f) PickTarget();
